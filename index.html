@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#173d32">
+
+    <title>Dhikru'llah</title>
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ---------- Acciones rápidas ±100 / ±1000 ---------- */
+        /* .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            width: 100%;
+            max-width: 420px;
+            margin: 0.75rem auto 0.25rem;
+        }
+
+        .quick-button {
+            padding: 0.65rem 0.25rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: 2px solid #173d32;
+            border-radius: 12px;
+            background: transparent;
+            color: #173d32;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, transform 0.1s;
+        }
+
+        .quick-button:hover,
+        .quick-button:focus-visible {
+            background: #173d32;
+            color: #fff;
+            outline: none;
+        }
+
+        .quick-button:active {
+            transform: scale(0.96);
+        }
+
+        /* En móviles muy estrechos, 2 columnas */
+        /* @media (max-width: 360px) {
+            .quick-actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        } */
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="arabic">ذِكْرُ الله</div>
+        <h1>Dhikru'llah</h1>
+        <p>El recuerdo de Allah</p>
+    </header>
+
+    <main>
+        <div id="view-home">
+            <section class="welcome">
+                <p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                <h2>Bienvenido</h2>
+                <p>Tu espacio personal de dhikr</p>
+            </section>
+
+            <section class="prayer-times-section" id="prayerTimesSection">
+                <h2>Horarios de oración</h2>
+
+                <div class="prayer-now" id="prayerNow">
+                    <span class="prayer-now-label">Calculando…</span>
+                </div>
+
+                <ul class="prayer-list" id="prayerList">
+                    <!-- se rellena con JS -->
+                </ul>
+
+                <p class="prayer-location" id="prayerLocation"></p>
+            </section>
+
+            <section class="counter-section">
+                <h2>Contador de Dzikru'llah</h2>
+
+                <div class="counter-circle">
+                    <span id="counter" aria-live="polite">0</span>
+                    <small>REPETICIONES</small>
+                </div>
+
+                <button id="addButton" class="main-button" type="button" aria-label="Sumar una repetición">+1</button>
+
+                <div class="quick-actions" role="group" aria-label="Acciones rápidas">
+                    <button id="add100Button" class="quick-button" type="button" aria-label="Sumar 100">+100</button>
+                    <button id="subtract100Button" class="quick-button" type="button"
+                        aria-label="Restar 100">−100</button>
+                    <button id="add1000Button" class="quick-button" type="button" aria-label="Sumar 1000">+1000</button>
+                    <button id="subtract1000Button" class="quick-button" type="button"
+                        aria-label="Restar 1000">−1000</button>
+                </div>
+
+                <div class="secondary-buttons">
+                    <button id="subtractButton" type="button">− Restar</button>
+                    <button id="resetButton" type="button">↻ Reiniciar</button>
+                </div>
+            </section>
+
+            <section class="menu-section">
+                <h2>Mi espacio espiritual</h2>
+
+                <div class="menu-grid">
+
+                    <button class="menu-card" data-section="asma">
+                        <span>✧</span>
+                        <strong>Asma ul-Husna</strong>
+                        <small>Los nombres de Allah</small>
+                    </button>
+
+                    <button class="menu-card" data-section="awrad">
+                        <span>۞</span>
+                        <strong>Awrad Naqshbandi</strong>
+                        <small>Las recitaciones</small>
+                    </button>
+
+                    <button class="menu-card" data-section="months">
+                        <span>☾</span>
+                        <strong>Meses sagrados</strong>
+                        <small>Rajab, Sha'ban y Ramadán</small>
+                    </button>
+
+                    <button class="menu-card" data-section="personal">
+                        <span>♡</span>
+                        <strong>Mi cómputo</strong>
+                        <small>Allah y Salawat</small>
+                    </button>
+
+                </div>
+            </section>
+
+            <section class="settings-section">
+                <h2>Configuración</h2>
+
+                <div class="settings-card">
+                    <div>
+                        <strong>Almacenamiento</strong>
+                        <p>Los datos se guardan en este dispositivo.</p>
+                    </div>
+                    <button id="deleteDataButton" class="delete-button" type="button">
+                        Borrar todos los datos
+                    </button>
+                </div>
+
+                <!-- NUEVO: Horarios de oración -->
+                <div class="settings-card" style="margin-top:12px;">
+                    <div>
+                        <strong>Horarios de oración</strong>
+                        <p id="maghribModeLabel">Modo actual: …</p>
+                    </div>
+
+                    <label class="setting-row">
+                        <span>Método de cálculo</span>
+                        <select id="calcMethodSelect">
+                            <option value="MWL">Muslim World League</option>
+                            <option value="ISNA">ISNA (América del Norte)</option>
+                            <option value="Egypt">Egipto</option>
+                            <option value="Makkah">Umm al-Qura (Makkah)</option>
+                            <option value="Karachi">Karachi</option>
+                            <option value="France">Francia (12°)</option>
+                            <option value="Russia">Rusia</option>
+                            <option value="Singapore">Singapur</option>
+                            <option value="Tehran">Teherán</option>
+                            <option value="Jafari">Jafari</option>
+                        </select>
+                    </label>
+
+                    <label class="setting-row">
+                        <span>Hora manual del maghrib</span>
+                        <input type="time" id="maghribTimeInput" value="18:30">
+                    </label>
+
+                    <button id="autoMaghribButton" type="button" class="settings-action-btn">
+                        Activar cálculo automático (usa tu ubicación)
+                    </button>
+
+                    <button id="manualMaghribButton" type="button" class="settings-action-btn secondary">
+                        Usar hora manual
+                    </button>
+                </div>
+            </section>
+        </div>
+        <!-- ========== VISTA ASMA UL-HUSNA ========== -->
+        <section id="view-asma" class="view" hidden>
+            <button class="back-button" type="button" onclick="showView('home')">← Volver</button>
+            <h2>Asma ul-Husna</h2>
+            <p class="hint">Selecciona los nombres que quieras incluir en tu panel personal.</p>
+
+            <!-- Panel de seleccionados -->
+            <div id="asmaSelectedPanel" class="asma-panel"></div>
+
+            <button id="clearAsmaButton" type="button" class="clear-asma-btn">
+                ✕ Vaciar selección
+            </button>
+
+            <!-- Catálogo completo -->
+            <h3>Catálogo de los 99 nombres</h3>
+            <div id="asmaCatalog" class="asma-catalog"></div>
+        </section>
+
+        <!-- ========== VISTA AWRAD ========== -->
+        <section id="view-awrad" class="view" hidden>
+            <button class="back-button" type="button" onclick="showView('home')">← Volver</button>
+            <h2>Awrad Naqshbandi</h2>
+
+            <button id="resetAwradButton" type="button" class="reset-awrad-btn">
+                ↻ Reiniciar Awrad (nuevo día)
+            </button>
+
+            <!-- Obligatorio -->
+            <h3>Obligatorio</h3>
+            <ul id="awradObligatorio" class="awrad-list"></ul>
+
+            <!-- Toggle opcional -->
+            <label class="toggle-row">
+                <input type="checkbox" id="toggleOptionalAwrad">
+                <span>Mostrar awrad opcional</span>
+            </label>
+
+            <h3>Opcional</h3>
+            <ul id="awradOpcional" class="awrad-list"></ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>ذِكْرُ الله</p>
+        <small>Dhikru'llah · Recuerdo de Allah</small>
+    </footer>
+
+    <script src="PrayTimes.js"></script>
+    <!-- <script>
+        const praytime = new PrayTime();
+        console.log(praytime.getTimes());
+    </script> -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+
+</body>
+
+</html>
