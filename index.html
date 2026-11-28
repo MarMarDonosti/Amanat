@@ -11,7 +11,18 @@
 
     <title>Amanat</title>
 
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- Iconos -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <!-- PWA -->
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="apple-mobile-web-app-title" content="Amanat">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -157,11 +168,13 @@
                         <label class="setting-row">
                             <span>Latitud</span>
                             <input type="number" id="latInput" step="0.0001" min="-90" max="90" inputmode="decimal"
-                                placeholder="43.3183" autocomplete="off"> </label>
+                                placeholder="43.3183" autocomplete="off">
+                        </label>
                         <label class="setting-row">
                             <span>Longitud</span>
-                            <input type="number" id="latInput" step="0.0001" min="-90" max="90" inputmode="decimal"
-                                placeholder="43.3183" autocomplete="off"> </label>
+                            <input type="number" id="lngInput" step="0.0001" min="-180" max="180" inputmode="decimal"
+                                placeholder="-1.9812" autocomplete="off">
+                        </label>
                         <button id="applyCoordsButton" type="button" class="settings-action-btn">
                             Aplicar coordenadas manuales
                         </button>
@@ -224,6 +237,15 @@
     <script src="PrayTimes.js"></script>
     <script src="data.js"></script>
     <script src="app.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("/service-worker.js")
+                    .then((reg) => console.log("SW registrado:", reg.scope))
+                    .catch((err) => console.warn("SW falló:", err));
+            });
+        }
+    </script>
 
 </body>
 

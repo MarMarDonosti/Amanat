@@ -1,5 +1,5 @@
 // ===================================
-// DHIKRU'LLAH · data.js
+// AMANAT · data.js
 // Catálogo de Asma ul-Husna y Awrad
 // ===================================
 

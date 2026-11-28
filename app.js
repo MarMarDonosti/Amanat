@@ -1,8 +1,8 @@
 // ===================================
-// DHIKRU'LLAH
+// AMANAT
 // ===================================
 
-const STORAGE_PREFIX = "dhikrullah_";
+const STORAGE_PREFIX = "amanat_";
 const STORAGE_KEY = STORAGE_PREFIX + "data";
 
 // ---------- Datos por defecto ----------
@@ -422,7 +422,7 @@ function initDeleteButton() {
     btn.addEventListener("click", () => {
         const confirmed = confirm(
             "¿Estás seguro de que quieres borrar TODOS los datos " +
-            "de Dhikru'llah?\n\n" +
+            "de Amanat?\n\n" +
             "Se eliminarán contadores, historial y preferencias. " +
             "Esta acción no se puede deshacer."
         );
@@ -438,7 +438,7 @@ function initDeleteButton() {
         renderAsmaCatalog();
         renderAsmaPanel();
         renderAwrad();
-        alert("Todos los datos de Dhikru'llah han sido eliminados.");
+        alert("Todos los datos de Amanat han sido eliminados.");
     });
 }
 
@@ -637,7 +637,7 @@ function initListeners() {
     document.getElementById("add1000Button")?.addEventListener("click", () => addToCounter(1000));
     document.getElementById("subtract1000Button")?.addEventListener("click", () => addToCounter(-1000));
     document.getElementById("resetButton")?.addEventListener("click", () => {
-        if (confirm("¿Quieres reiniciar el contador de Dzikru'llah?")) resetCounter();
+        if (confirm("¿Quieres reiniciar el contador?")) resetCounter();
     });
 
     // Menú
@@ -770,4 +770,4 @@ setInterval(() => {
     renderPrayerTimes();
 }, 60_000);
 
-console.log("Dhikru'llah iniciado correctamente.");
+console.log("Amanat iniciado correctamente.");
