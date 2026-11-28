@@ -616,20 +616,29 @@ body {
 }
 
 /* Botón de vaciar selección de Asma */
-.clear-asma-btn {
+.settings-action-btn {
     width: 100%;
-    margin: 10px 0;
-    padding: 10px;
-    border: 1px solid #a64b42;
+    margin-top: 12px;
+    padding: 11px;
+    border: 1px solid var(--green);
     border-radius: 9px;
     background: transparent;
-    color: #a64b42;
+    color: var(--green);
+    font-size: 13px;
     cursor: pointer;
-    font-size: 14px;
 }
+.settings-action-btn:hover { background: #eef3ef; }
 
-.clear-asma-btn:hover {
-    background: #fff1ef;
+.settings-action-btn.secondary {
+    border-color: #bbb;
+    color: #666;
+}
+.settings-action-btn.secondary:hover { background: #f4f4f4; }
+
+.settings-subblock {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #eee;
 }
 
 /* Filas de ajustes */
@@ -643,7 +652,8 @@ body {
 }
 
 .setting-row select,
-.setting-row input[type="time"] {
+.setting-row input[type="time"],
+.setting-row input[type="number"] {
     padding: 6px 8px;
     border: 1px solid #ded5c2;
     border-radius: 8px;
@@ -651,31 +661,7 @@ body {
     font-size: 13px;
     background: #fff;
     color: var(--text);
-}
-
-.settings-action-btn {
-    width: 100%;
-    margin-top: 12px;
-    padding: 11px;
-    border: 1px solid var(--green);
-    border-radius: 9px;
-    background: transparent;
-    color: var(--green);
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.settings-action-btn:hover {
-    background: #eef3ef;
-}
-
-.settings-action-btn.secondary {
-    border-color: #bbb;
-    color: #666;
-}
-
-.settings-action-btn.secondary:hover {
-    background: #f4f4f4;
+    max-width: 140px;
 }
 
 /* Tiempo restante */
@@ -693,6 +679,7 @@ body {
     font-weight: bold;
     animation: pulseSoon 2s ease-in-out infinite;
 }
+
 /* El pulseSoon es opcional; si no te gusta el latido, borra las líneas de animation y @keyframes */
 @keyframes pulseSoon {
 
@@ -704,10 +691,4 @@ body {
     50% {
         opacity: 0.55;
     }
-}
-
-.settings-subblock {
-    margin-top: 16px;
-    padding-top: 12px;
-    border-top: 1px solid #eee;
 }

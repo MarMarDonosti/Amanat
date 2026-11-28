@@ -11,8 +11,8 @@ const defaultData = {
     personalAllah: 0,
     personalSalawat: 0,
     history: [],
-    userLat: 40.4168,             // Madrid por defecto (para que SIEMPRE haya horarios)
-    userLng: -3.7038,
+    userLat: 43.3183,             // San Sebastián por defecto
+    userLng: -1.9812,
     locationSource: "default",    // "default" | "geolocation" | "manual"
     settings: {
         maghribMode: "manual",
@@ -599,7 +599,7 @@ function renderPrayerTimes() {
     // Ubicación + aviso según origen
     const loc = document.getElementById("prayerLocation");
     if (appData.locationSource === "default") {
-        loc.textContent = "⚠ Horarios aproximados para Madrid. Configura tu ubicación en Ajustes.";
+        loc.textContent = "⚠ Horarios aproximados para San Sebastián. Configura tu ubicación en Ajustes.";
         loc.classList.add("warn");
     } else if (appData.locationSource === "geolocation") {
         loc.textContent = `Tu ubicación (GPS) · Método ${appData.settings.calcMethod}`;
@@ -675,7 +675,7 @@ function renderMaghribModeLabel() {
     const src = appData.locationSource;
 
     let srcTxt = "";
-    if (src === "default") srcTxt = " · ubicación por defecto (Madrid)";
+    if (src === "default") srcTxt = " · ubicación por defecto (San Sebastián)";
     if (src === "geolocation") srcTxt = " · GPS";
     if (src === "manual") srcTxt = ` · manual (${appData.userLat.toFixed(2)}, ${appData.userLng.toFixed(2)})`;
 

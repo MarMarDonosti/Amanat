@@ -187,6 +187,26 @@
                     <button id="manualMaghribButton" type="button" class="settings-action-btn secondary">
                         Usar hora manual
                     </button>
+
+                    <!-- Coordenadas manuales -->
+                    <div class="settings-subblock">
+                        <strong style="font-size:13px;">Coordenadas manuales</strong>
+                        <label class="setting-row">
+                            <span>Latitud</span>
+                            <input type="number" id="latInput" step="0.0001" min="-90" max="90" placeholder="43.3183">
+                        </label>
+                        <label class="setting-row">
+                            <span>Longitud</span>
+                            <input type="number" id="lngInput" step="0.0001" min="-180" max="180" placeholder="-1.9812">
+                        </label>
+                        <button id="applyCoordsButton" type="button" class="settings-action-btn">
+                            Aplicar coordenadas manuales
+                        </button>
+                        <p style="font-size:11px;color:#999;margin-top:6px;">
+                            Puedes obtenerlas en <a href="https://www.latlong.net/" target="_blank"
+                                rel="noopener">latlong.net</a>.
+                        </p>
+                    </div>
                 </div>
             </section>
         </div>
