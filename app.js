@@ -11,18 +11,19 @@ const defaultData = {
     personalAllah: 0,
     personalSalawat: 0,
     history: [],
-    userLat: null,
-    userLng: null,
+    userLat: 40.4168,             // Madrid por defecto (para que SIEMPRE haya horarios)
+    userLng: -3.7038,
+    locationSource: "default",    // "default" | "geolocation" | "manual"
     settings: {
-        maghribMode: "manual",   // "manual" | "automatic"
+        maghribMode: "manual",
         maghribTime: "18:30",
-        calcMethod: "MWL",       // método PrayTime
+        calcMethod: "MWL",
         showOptionalAwrad: false
     },
     asma: { selected: [], completed: {} },
     awrad: {
-        dayStamp: null,          // "YYYY-MM-DD" del día islámico actual
-        lastMaghribStamp: null,  // "Mon Nov 24 2026" del último maghrib procesado
+        dayStamp: null,
+        lastMaghribStamp: null,
         obligatory: {},
         optional: {}
     }
@@ -145,26 +146,62 @@ function enableAutoMaghrib() {
         alert("Tu navegador no soporta geolocalización. Usa el modo manual.");
         return;
     }
+
+    // Comprobamos si el permiso ya está denegado (evita el popup silencioso)
+    if (navigator.permissions && navigator.permissions.query) {
+        navigator.permissions.query({ name: "geolocation" })
+            .then(status => {
+                if (status.state === "denied") {
+                    alert(
+                        "Has bloqueado el acceso a tu ubicación en este navegador.\n\n" +
+                        "Para activarlo:\n" +
+                        "1. Pulsa el candado 🔒 junto a la barra de direcciones.\n" +
+                        "2. Busca 'Ubicación' y cámbialo a 'Permitir'.\n" +
+                        "3. Recarga la página.\n\n" +
+                        "Mientras tanto, puedes usar el modo manual con una hora fija."
+                    );
+                    return;
+                }
+                requestGeolocation();
+            })
+            .catch(() => requestGeolocation()); // si permissions no existe, va directo
+    } else {
+        requestGeolocation();
+    }
+}
+
+function requestGeolocation() {
     navigator.geolocation.getCurrentPosition(
         (pos) => {
             appData.userLat = pos.coords.latitude;
             appData.userLng = pos.coords.longitude;
+            appData.locationSource = "geolocation";
             appData.settings.maghribMode = "automatic";
             saveData();
-            renderPrayerTimes();
             checkIslamicDay();
             renderMaghribModeLabel();
             renderPrayerTimes();
-            alert(
-                "Modo automático activado.\n" +
-                "Maghrib calculado astronómicamente para tu ubicación."
-            );
+            alert("Ubicación obtenida correctamente.");
         },
         (err) => {
-            alert("No se pudo obtener la ubicación. Usando modo manual.");
-            console.error(err);
+            let msg = "No se pudo obtener la ubicación.\n\n";
+            switch (err.code) {
+                case err.PERMISSION_DENIED:
+                    msg += "Has denegado el permiso. Actívalo en el candado 🔒 de la barra de direcciones y recarga.";
+                    break;
+                case err.POSITION_UNAVAILABLE:
+                    msg += "La ubicación no está disponible ahora mismo.";
+                    break;
+                case err.TIMEOUT:
+                    msg += "Se agotó el tiempo de espera. Inténtalo de nuevo.";
+                    break;
+                default:
+                    msg += "Error desconocido.";
+            }
+            alert(msg + "\n\nUsando modo manual mientras tanto.");
+            console.warn("Geolocalización:", err);
         },
-        { enableHighAccuracy: false, timeout: 10000 }
+        { enableHighAccuracy: false, timeout: 10000, maximumAge: 600_000 }
     );
 }
 
@@ -420,21 +457,15 @@ const PRAYER_LABELS = [
 
 // Devuelve objeto { fajr, sunrise, dhuhr, asr, maghrib, isha } o null
 function getTodayPrayerTimes() {
-    if (
-        appData.settings.maghribMode !== "automatic" ||
-        appData.userLat == null ||
-        appData.userLng == null ||
-        typeof PrayTime === "undefined"
-    ) {
-        return null;
-    }
+    if (appData.userLat == null || appData.userLng == null) return null;
+    if (typeof PrayTime === "undefined") return null;
+
     try {
         const pt = new PrayTime(appData.settings.calcMethod || "MWL");
         const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
         pt.location([appData.userLat, appData.userLng]).timezone(tz);
         const t = pt.getTimes(new Date());
 
-        // Convertimos "HH:MM" a Date del día actual
         const toDate = (hhmm) => {
             if (!hhmm || hhmm === "-----") return null;
             const [h, m] = hhmm.split(":").map(Number);
@@ -520,20 +551,21 @@ function renderPrayerTimes() {
 
     const times = getTodayPrayerTimes();
 
-    // Sin ubicación / modo manual: aviso
     if (!times) {
         document.getElementById("prayerNow").innerHTML =
-            '<span class="prayer-now-label">Activa el cálculo automático en Ajustes para ver los horarios.</span>';
+            '<span class="prayer-now-label">No se pudieron calcular los horarios.</span>';
         document.getElementById("prayerList").innerHTML = "";
-        const loc = document.getElementById("prayerLocation");
-        loc.textContent = "";
-        loc.classList.remove("warn");
+        document.getElementById("prayerLocation").textContent = "";
         return;
     }
 
     const state = getCurrentPrayer(times);
     const currentLabel = PRAYER_LABELS.find(l => l.key === state.current)?.es || "";
     const nextLabel = PRAYER_LABELS.find(l => l.key === state.next)?.es || "";
+
+    const MIN_MS = 60_000;
+    const showCountdown = state.msRemaining < 60 * MIN_MS;
+    const isSoon = state.msRemaining < 15 * MIN_MS;
 
     document.getElementById("prayerNow").innerHTML = `
         <span class="prayer-now-label">
@@ -542,9 +574,11 @@ function renderPrayerTimes() {
         <span class="prayer-now-next">
             Próxima: ${nextLabel} a las ${formatTime(state.nextAt)}
         </span>
-        <span class="prayer-countdown">
-            Faltan ${formatRemaining(state.msRemaining)}
-        </span>
+        ${showCountdown
+            ? `<span class="prayer-countdown${isSoon ? " soon" : ""}">
+                   Faltan ${formatRemaining(state.msRemaining)}
+               </span>`
+            : ""}
     `;
 
     document.getElementById("prayerList").innerHTML = PRAYER_LABELS.map(({ key, ar, es }) => {
@@ -562,9 +596,18 @@ function renderPrayerTimes() {
         `;
     }).join("");
 
+    // Ubicación + aviso según origen
     const loc = document.getElementById("prayerLocation");
-    loc.textContent = `Calculado para ${appData.userLat.toFixed(3)}, ${appData.userLng.toFixed(3)} · Método ${appData.settings.calcMethod}`;
-    loc.classList.remove("warn");
+    if (appData.locationSource === "default") {
+        loc.textContent = "⚠ Horarios aproximados para Madrid. Configura tu ubicación en Ajustes.";
+        loc.classList.add("warn");
+    } else if (appData.locationSource === "geolocation") {
+        loc.textContent = `Tu ubicación (GPS) · Método ${appData.settings.calcMethod}`;
+        loc.classList.remove("warn");
+    } else {
+        loc.textContent = `Ubicación manual (${appData.userLat.toFixed(3)}, ${appData.userLng.toFixed(3)}) · Método ${appData.settings.calcMethod}`;
+        loc.classList.remove("warn");
+    }
 }
 
 // ===================================
@@ -575,6 +618,16 @@ function initListeners() {
     // Horarios
     const autoBtn = document.getElementById("autoMaghribButton");
     if (autoBtn) autoBtn.addEventListener("click", enableAutoMaghrib);
+
+    // Coordenadas
+    const applyBtn = document.getElementById("applyCoordsButton");
+    if (applyBtn) {
+        applyBtn.addEventListener("click", () => {
+            const lat = parseFloat(document.getElementById("latInput").value);
+            const lng = parseFloat(document.getElementById("lngInput").value);
+            enableManualCoords(lat, lng);
+        });
+    }
 
     // Contador
     document.getElementById("addButton")?.addEventListener("click", () => addToCounter(1));
@@ -618,13 +671,17 @@ function renderMaghribModeLabel() {
     const lbl = document.getElementById("maghribModeLabel");
     if (!lbl) return;
 
-    const isAuto = appData.settings.maghribMode === "automatic"
-        && appData.userLat != null
-        && appData.userLng != null;
+    const isAuto = appData.settings.maghribMode === "automatic";
+    const src = appData.locationSource;
+
+    let srcTxt = "";
+    if (src === "default") srcTxt = " · ubicación por defecto (Madrid)";
+    if (src === "geolocation") srcTxt = " · GPS";
+    if (src === "manual") srcTxt = ` · manual (${appData.userLat.toFixed(2)}, ${appData.userLng.toFixed(2)})`;
 
     lbl.textContent = isAuto
-        ? `Modo actual: automático · Método ${appData.settings.calcMethod}`
-        : `Modo actual: manual (${appData.settings.maghribTime})`;
+        ? `Modo actual: automático · Método ${appData.settings.calcMethod}${srcTxt}`
+        : `Modo actual: manual (${appData.settings.maghribTime})${srcTxt}`;
 }
 
 function enableManualMaghrib() {
@@ -666,12 +723,38 @@ function initMaghribTimeInput() {
     });
 }
 
+function enableManualCoords(lat, lng) {
+    if (isNaN(lat) || isNaN(lng)) {
+        alert("Latitud y longitud deben ser números.");
+        return;
+    }
+    if (lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+        alert("Coordenadas fuera de rango.\nLat: -90 a 90\nLng: -180 a 180");
+        return;
+    }
+    appData.userLat = lat;
+    appData.userLng = lng;
+    appData.locationSource = "manual";
+    saveData();
+    renderMaghribModeLabel();
+    renderPrayerTimes();
+    alert(`Ubicación manual establecida:\nLat ${lat.toFixed(4)}, Lng ${lng.toFixed(4)}`);
+}
+
+function initCoordsInputs() {
+    const lat = document.getElementById("latInput");
+    const lng = document.getElementById("lngInput");
+    if (lat) lat.value = appData.userLat;
+    if (lng) lng.value = appData.userLng;
+}
+
 // ===================================
 // INICIALIZACIÓN
 // ===================================
 initListeners();
 initCalcMethodSelect();
 initMaghribTimeInput();
+initCoordsInputs();
 checkIslamicDay();
 render();
 renderAsmaCatalog();
