@@ -20,6 +20,8 @@ body {
     background: var(--background);
     color: var(--text);
     min-height: 100vh;
+    min-height: 100vh;
+    line-height: 1.5;
 }
 
 .header {
@@ -52,7 +54,7 @@ main {
     width: 100%;
     max-width: 600px;
     margin: auto;
-    padding: 20px;
+    padding: 20px 16px;
 }
 
 .welcome {
@@ -240,12 +242,6 @@ footer small {
     font-size: 12px;
 }
 
-@media (max-width: 360px) {
-    .menu-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
 /* Horarios */
 .prayer-times-section {
     background: var(--white);
@@ -375,12 +371,6 @@ footer small {
 
 .quick-button:active {
     transform: scale(0.96);
-}
-
-@media (max-width: 360px) {
-    .quick-actions {
-        grid-template-columns: repeat(2, 1fr);
-    }
 }
 
 /* Detalle móvil */
@@ -583,12 +573,6 @@ body {
     font-size: 14px;
 }
 
-@media (max-width: 360px) {
-    .asma-catalog {
-        grid-template-columns: 1fr;
-    }
-}
-
 /* Reset Awrad */
 .reset-awrad-btn {
     width: 100%;
@@ -606,16 +590,7 @@ body {
     background: #fdfaf3;
 }
 
-/* Toggle opcional */
-.toggle-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 18px 0 10px;
-    font-size: 14px;
-}
-
-/* Botón de vaciar selección de Asma */
+/* Botones de acción en Ajustes */
 .settings-action-btn {
     width: 100%;
     margin-top: 12px;
@@ -661,7 +636,7 @@ body {
     font-size: 13px;
     background: #fff;
     color: var(--text);
-    max-width: 140px;
+    max-width: 160px;
 }
 
 /* Tiempo restante */
@@ -691,4 +666,14 @@ body {
     50% {
         opacity: 0.55;
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .prayer-countdown.soon { animation: none; }
+}
+
+@media (max-width: 360px) {
+    .menu-grid { grid-template-columns: 1fr; }
+    .quick-actions { grid-template-columns: repeat(2, 1fr); }
+    .asma-catalog { grid-template-columns: 1fr; }
 }

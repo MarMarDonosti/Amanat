@@ -5,67 +5,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#173d32">
+    <meta name="color-scheme" content="light">
+    <meta name="description"
+        content="Amanat: organiza tus tareas espirituales, contador de dhikr, horarios de oración y Awrad Naqshbandi.">
 
-    <title>Dhikru'llah</title>
+    <title>Amanat</title>
 
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="style.css">
-    <style>
-        /* ---------- Acciones rápidas ±100 / ±1000 ---------- */
-        /* .quick-actions {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0.5rem;
-            width: 100%;
-            max-width: 420px;
-            margin: 0.75rem auto 0.25rem;
-        }
-
-        .quick-button {
-            padding: 0.65rem 0.25rem;
-            font-size: 0.95rem;
-            font-weight: 600;
-            border: 2px solid #173d32;
-            border-radius: 12px;
-            background: transparent;
-            color: #173d32;
-            cursor: pointer;
-            transition: background 0.2s, color 0.2s, transform 0.1s;
-        }
-
-        .quick-button:hover,
-        .quick-button:focus-visible {
-            background: #173d32;
-            color: #fff;
-            outline: none;
-        }
-
-        .quick-button:active {
-            transform: scale(0.96);
-        }
-
-        /* En móviles muy estrechos, 2 columnas */
-        /* @media (max-width: 360px) {
-            .quick-actions {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        } */
-    </style>
 </head>
 
 <body>
 
-    <header class="header">
-        <div class="arabic">ذِكْرُ الله</div>
-        <h1>Dhikru'llah</h1>
-        <p>El recuerdo de Allah</p>
+    <header class="header" role="banner">
+        <div class="arabic" lang="ar" dir="rtl">أمانة</div>
+        <h1>Amanat</h1>
+        <p>Organiza tus tareas</p>
     </header>
 
-    <main>
+    <main aria-label="Contenido principal">
         <div id="view-home">
             <section class="welcome">
-                <p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                <p lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
                 <h2>Bienvenido</h2>
-                <p>Tu espacio personal de dhikr</p>
+                <p>Tu espacio personal de tareas</p>
             </section>
 
             <section class="prayer-times-section" id="prayerTimesSection">
@@ -161,7 +124,7 @@
 
                     <label class="setting-row">
                         <span>Método de cálculo</span>
-                        <select id="calcMethodSelect">
+                        <select id="calcMethodSelect" aria-label="Método de cálculo de horarios">
                             <option value="MWL">Muslim World League</option>
                             <option value="ISNA">ISNA (América del Norte)</option>
                             <option value="Egypt">Egipto</option>
@@ -193,18 +156,18 @@
                         <strong style="font-size:13px;">Coordenadas manuales</strong>
                         <label class="setting-row">
                             <span>Latitud</span>
-                            <input type="number" id="latInput" step="0.0001" min="-90" max="90" placeholder="43.3183">
-                        </label>
+                            <input type="number" id="latInput" step="0.0001" min="-90" max="90" inputmode="decimal"
+                                placeholder="43.3183" autocomplete="off"> </label>
                         <label class="setting-row">
                             <span>Longitud</span>
-                            <input type="number" id="lngInput" step="0.0001" min="-180" max="180" placeholder="-1.9812">
-                        </label>
+                            <input type="number" id="latInput" step="0.0001" min="-90" max="90" inputmode="decimal"
+                                placeholder="43.3183" autocomplete="off"> </label>
                         <button id="applyCoordsButton" type="button" class="settings-action-btn">
                             Aplicar coordenadas manuales
                         </button>
                         <p style="font-size:11px;color:#999;margin-top:6px;">
                             Puedes obtenerlas en <a href="https://www.latlong.net/" target="_blank"
-                                rel="noopener">latlong.net</a>.
+                                rel="noopener noreferrer">latlong.net</a>.
                         </p>
                     </div>
                 </div>
@@ -254,15 +217,11 @@
     </main>
 
     <footer>
-        <p>ذِكْرُ الله</p>
-        <small>Dhikru'llah · Recuerdo de Allah</small>
+        <p lang="ar" dir="rtl">أمانة</p>
+        <small>Amanat · Tareas espirituales</small>
     </footer>
 
     <script src="PrayTimes.js"></script>
-    <!-- <script>
-        const praytime = new PrayTime();
-        console.log(praytime.getTimes());
-    </script> -->
     <script src="data.js"></script>
     <script src="app.js"></script>
 
