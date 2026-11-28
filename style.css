@@ -373,6 +373,41 @@ footer small {
     transform: scale(0.96);
 }
 
+/* wake lock para mantener la pantalla encendida */
+.wake-lock-btn {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 18px auto 0;
+    padding: 12px 16px;
+    border: 1px solid var(--gold);
+    border-radius: 25px;
+    background: transparent;
+    color: var(--cream);
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.wake-lock-btn:hover,
+.wake-lock-btn:focus-visible {
+    background: var(--gold);
+    color: var(--green-dark);
+    outline: none;
+}
+
+.wake-lock-btn.active {
+    background: var(--gold);
+    color: var(--green-dark);
+    font-weight: bold;
+}
+
+.wake-lock-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
 /* Detalle móvil */
 button {
     -webkit-tap-highlight-color: transparent;

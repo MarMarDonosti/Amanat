@@ -18,7 +18,8 @@ const defaultData = {
         maghribMode: "manual",
         maghribTime: "18:30",
         calcMethod: "MWL",
-        showOptionalAwrad: false
+        showOptionalAwrad: false,
+        keepScreenOn: false
     },
     asma: { selected: [], completed: {} },
     awrad: {
@@ -611,6 +612,73 @@ function renderPrayerTimes() {
 }
 
 // ===================================
+// WAKE LOCK (mantener pantalla encendida)
+// ===================================
+
+let wakeLockSentinel = null;
+let wakeLockDeseado = false; // intención del usuario
+
+async function solicitarWakeLock() {
+    if (!("wakeLock" in navigator)) {
+        console.warn("Wake Lock no soportado en este navegador.");
+        return false;
+    }
+    if (wakeLockSentinel) return true; // ya activo
+    appData.settings.keepScreenOn = true;
+    saveData();
+
+    try {
+        wakeLockSentinel = await navigator.wakeLock.request("screen");
+        wakeLockDeseado = true;
+        actualizarBotonWakeLock(true);
+
+        // Si el sistema libera el lock (batería baja, pestaña oculta…)
+        wakeLockSentinel.addEventListener("release", () => {
+            wakeLockSentinel = null;
+            // Solo actualizamos UI si el usuario no lo había desactivado manualmente
+            if (wakeLockDeseado) {
+                actualizarBotonWakeLock(false);
+            }
+        });
+        return true;
+    } catch (err) {
+        console.warn("Wake Lock falló:", err.name, err.message);
+        actualizarBotonWakeLock(false);
+        return false;
+    }
+}
+
+async function liberarWakeLock() {
+    wakeLockDeseado = false;
+    if (wakeLockSentinel) {
+        try {
+            await wakeLockSentinel.release();
+        } catch (e) {
+            console.warn("Error liberando Wake Lock:", e);
+        }
+        wakeLockSentinel = null;
+    }
+    actualizarBotonWakeLock(false);
+    appData.settings.keepScreenOn = false;
+    saveData();
+}
+
+// Re-adquirir al volver a la pestaña si el usuario lo tenía activo
+document.addEventListener("visibilitychange", async () => {
+    if (document.visibilityState === "visible" && wakeLockDeseado) {
+        await solicitarWakeLock();
+    }
+});
+
+function actualizarBotonWakeLock(activo) {
+    const btn = document.getElementById("wakeLockButton");
+    if (!btn) return;
+    btn.textContent = activo ? "☀️ Pantalla siempre encendida" : "🌙 Mantener pantalla encendida";
+    btn.classList.toggle("active", activo);
+    btn.setAttribute("aria-pressed", activo ? "true" : "false");
+}
+
+// ===================================
 // LISTENERS
 // ===================================
 function initListeners() {
@@ -659,6 +727,23 @@ function initListeners() {
 
     const manualBtn = document.getElementById("manualMaghribButton");
     if (manualBtn) manualBtn.addEventListener("click", enableManualMaghrib);
+
+    // Mantener la pantalla encendida
+    const wakeBtn = document.getElementById("wakeLockButton");
+    if (wakeBtn) {
+        if (!("wakeLock" in navigator)) {
+            wakeBtn.disabled = true;
+            wakeBtn.textContent = "Wake Lock no soportado en este navegador";
+        } else {
+            wakeBtn.addEventListener("click", () => {
+                if (wakeLockSentinel) {
+                    liberarWakeLock();
+                } else {
+                    solicitarWakeLock();
+                }
+            });
+        }
+    }
 
     // Borrar datos
     initDeleteButton();
@@ -752,6 +837,13 @@ function initCoordsInputs() {
 // INICIALIZACIÓN
 // ===================================
 initListeners();
+if (appData.settings.keepScreenOn) {
+    // Esperar a que el usuario interactúe (algunos navegadores lo exigen)
+    document.addEventListener("click", function intentarReactivar() {
+        solicitarWakeLock();
+        document.removeEventListener("click", intentarReactivar);
+    }, { once: true });
+}
 initCalcMethodSelect();
 initMaghribTimeInput();
 initCoordsInputs();
