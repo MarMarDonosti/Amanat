@@ -117,22 +117,22 @@ const ASMA_UL_HUSNA = [
 const AWRAD_OBLIGATORIO = [
   { id: "shahada",      label: "3 × Shahada",                                          translit: "Ash-hadu an la ilaha illa-llah, wa ash-hadu anna Muhammadan rasulu-llah" },
   { id: "astaghfir",    label: "70 × Astaghfirullah",                                   translit: "Astaghfirullah" },
-  { id: "fatiha_1",     label: "1 × Fatiha",                                            translit: "Al-Fatiha" },
-  { id: "ayat_aamana",  label: "1 × Ayat Aamana'r-Rasul",                               translit: "Amana'r-Rasulu bima unzila ilayhi min Rabbihi wa'l-mu'minun..." },
+  { id: "fatiha_1",     label: "1 × Fatiha",                                            translit: "Recitar con la intención de compartir los divinos Tajallis enviados con él en Meca" },
+  { id: "ayat_aamana",  label: "1 × Ayat Aamana'r-Rasul",                               translit: "Bismilla-Hir-Rahman-Nir-Rahim. Aa-mana'r-Rasuulu bimaa un-zila ilay- hi-mir-Rabbihii wal mu' minuun, kullun aa-mana Billaahi wa malaa- 'ikatihii wa kutubi-hii wa Rasullih, laa nufarriqu bay-na ahdhim-mir- Rasullih, wa qaa-luu sami-na wa ata-naa gufraanaka rabbana wa ilaykal- masiir, laa yukalli-fullaahu naf-san illaa wus-'ahaa, lahaa maa kasabatwa'alay-haa mak-tasabat, Rabbanaa la tu-aa-khizna inna-sinaa aw akhta- naa, Rabbanna wa laa tah-mil alaynaa is-ran-kam'aa hamal-ta-huu, alal- laziina min-qablina, Rabbana wa laa tuhamilnaa maa laa taaqata lanaa Bih, wa-fu'annaa, wag-fir-lanaa, war-ham-naa 'anta mawlanaa fan-surnaa 'alal-qaw-mil kaafi-riin." },
   { id: "inshirah",     label: "7 × Surat al-Inshirah",                                 translit: "Alam nashrah laka sadrak..." },
   { id: "ikhlas_11",    label: "11 × Surat al-Ikhlas",                                  translit: "Qul huwa-llahu ahad..." },
   { id: "falaq",        label: "1 × Surat al-Falaq",                                    translit: "Qul a'udhu bi-Rabbi'l-falaq..." },
   { id: "nas",          label: "1 × Surat an-Nas",                                      translit: "Qul a'udhu bi-Rabbi'n-nas..." },
   { id: "la_ilaha_9",   label: "9 × La ilaha illa-llah",                                translit: "La ilaha illa-llah" },
-  { id: "la_ilaha_1",   label: "1 × La ilaha illa-llah",                                translit: "La ilaha illa-llah" },
-  { id: "salawat_10",   label: "10 × Allahumma salli ala Muhammadin wa ala ali Muhammadin wa sallim", translit: "Allahumma salli ala Muhammadin wa ala ali Muhammadin wa sallim" },
-  { id: "ihda",         label: "1 × Ihda",                                              translit: "Ihda" },
-  { id: "fatiha_2",     label: "1 × Fatiha",                                            translit: "Al-Fatiha" },
-  { id: "haqq",         label: "3 × Allahu-Allahu-Allahu-Haqq",                         translit: "Allahu Allahu Allahu Haqq" },
-  { id: "allah_1500",   label: "1500 × Allah",                                          translit: "Allah" },
-  { id: "salawat_300",  label: "300 × Allahumma salli ala Muhammadin wa ala ali Muhammadin wa sallim", translit: "Allahumma salli ala Muhammadin wa ala ali Muhammadin wa sallim" },
-  { id: "juz_100",      label: "100 × Juz' del Qur'an (o 100 × Surat al-Ikhlas)",       translit: "Juz' del Qur'an / Qul huwa-llahu ahad" },
-  { id: "hizb_100",     label: "100 × Hizb del Dalil-ul-Khayrat (o 100 × Salawat)",     translit: "Hizb del Dalil-ul-Khayrat / Salawat" }
+  { id: "la_ilaha_1",   label: "1 × La ilaha illa-llah",                                translit: "La ilaha illa-llah muhammadun Rasul-Allah" },
+  { id: "salawat_10",   label: "10 × Salawat",                                          translit: "Allahumma salli ala Muhammadin wa ala ali Muhammadin wa sallim" },
+  { id: "ihda",         label: "1 × Ihda",                                              translit: "Ila shara'fin Nabiyyi sallal Allahu alayhi wa sallim, wa alihi wa sahbihi, wa ila arwahi ikhwanihi mina'l-anbiya'i wal-mursalina, wa khudam'ee shara'ihim wa ila arwahil a'immat'il arba'a, wa ila arwahi mashyikhina fi't-tariqatin Naqshbandiyaa'til Aliyyah, khassatan ila ruhi-imami't-tariqa wa gauthil-khaliqa Khwaja Shah Bahauddin Naqshband Muhammad-il-Uwasiyy-il-Bukhari, wa ila Sultan-ul-Awliya Sheikh Abdullah al Faiz ad-Daghestani wa ila Mawlana Sultan- ul-Awliya Sheikh Muhammad Nazim al-Haqqani ar-Rabbani." },
+  { id: "fatiha_2",     label: "1 × Fatiha",                                            translit: "Recitar con la intención de compartir los divinos Tajallis enviados con él en Medina" },
+  { id: "haqq",         label: "3 × Allahu-Allahu-Allahu-Haqq",                         translit: "Mantén tu corazón con Allah" },
+  { id: "allah_1500",   label: "1500/5000 × Allah",                                     translit: "Allah" },
+  { id: "salawat_300",  label: "300 × Salawat",                                         translit: "Allahumma salli ala Muhammadin wa ala ali Muhammadin wa sallim" },
+  { id: "juz_100",      label: "1 × Juz' del Qur'an",                                   translit: "o 100 × Surat al-Ikhlas" },
+  { id: "hizb_100",     label: "1 × Hizb del Dalil-ul-Khayrat",                         translit: "o 100 × Salawat" }
 ];
 
 const AWRAD_OPCIONAL = [
@@ -140,7 +140,7 @@ const AWRAD_OPCIONAL = [
   { id: "opt_astaghfir",   label: "100/700 × Astaghfirullah-hal-Azeem wa atu'ubu ilaihi",               translit: "Astaghfirullah-hal-Azeem wa atu'ubu ilaihi" },
   { id: "opt_hayyu",       label: "101 × Ya Hayyu, ya Qayyum bi-Rahmatika-Astagith",                    translit: "Ya Hayyu, ya Qayyum bi-Rahmatika-Astagith" },
   { id: "opt_fattahu",     label: "100 × Ya Fattahu, ya Alimu, ya Qawiyyu, ya Matin",                   translit: "Ya Fattahu, ya Alimu, ya Qawiyyu, ya Matin" },
-  { id: "opt_maleekul",    label: "100 × La ilaha illa-llahu Maleekul Haqq-ul-Mubeen...",               translit: "La ilaha illa-llahu Maleekul Haqq-ul-Mubeen, Muhammad-dur-Rasullahi sadiq-ul-wadul-Azeem" },
+  { id: "opt_maleekul",    label: "100 × La ilaha illa-llahu Maleekul...",                              translit: "La ilaha illa-llahu Maleekul Haqq-ul-Mubeen, Muhammad-dur-Rasullahi sadiq-ul-wadul-Azeem" },
   { id: "opt_tawakal",     label: "100 × Tawakal-tu Ala-Allah",                                         translit: "Tawakal-tu Ala-Allah" },
   { id: "opt_samad",       label: "100/500 × Ya Samad",                                                 translit: "Ya Samad" },
   { id: "opt_jabbar",      label: "100 × Ya Jabbar, Ya Ghaffar",                                        translit: "Ya Jabbar, Ya Ghaffar" },

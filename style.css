@@ -34,8 +34,8 @@ body {
 
 .arabic {
     color: var(--gold);
-    font-size: 32px;
-    margin-bottom: 10px;
+    font-size: 57px;
+    /* margin-bottom: 10px; */
 }
 
 .header h1 {
@@ -422,7 +422,7 @@ body {
     margin-top: 20px;
 }
 
-.back-button {
+.back-button, #clearAsmaButton {
     background: transparent;
     border: 1px solid var(--gold);
     color: var(--green);
