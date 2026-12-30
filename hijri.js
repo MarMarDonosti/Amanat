@@ -31,7 +31,7 @@ function renderHijriDate() {
     const [es, ar] = HIJRI_MONTHS[h.month - 1];
  
     el.textContent = `${h.day} de ${es} de ${h.year}`;
-    document.getElementById("hijriArabic").textContent = `${h.day} ${ar} ${h.year}`;
+    // document.getElementById("hijriArabic").textContent = `${h.day} ${ar} ${h.year}`;
     document.getElementById("gregorianDate").textContent =
         now.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 }
