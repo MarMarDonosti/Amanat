@@ -727,4 +727,26 @@ body::before {
 footer {
     padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px));
 }
- 
+
+/* Botones circulares: no se deforman con textos largos */
+.awrad-item,
+.asma-item {
+    gap: 12px;
+}
+
+.awrad-info,
+.asma-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.awrad-check,
+.asma-check,
+.asma-remove {
+    flex: 0 0 34px;
+}
+
+.asma-actions {
+    flex-shrink: 0;
+}
