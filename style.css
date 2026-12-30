@@ -57,25 +57,24 @@ main {
     padding: 20px 16px;
 }
 
-.welcome {
+.hijri {
     text-align: center;
-    padding: 30px 10px;
+    padding: 18px 10px 26px;
 }
 
-.welcome p:first-child {
+.hijri p:first-child {
     color: var(--green);
-    font-size: 21px;
-    margin-bottom: 12px;
+    font-size: 24px;
 }
 
-.welcome h2 {
+.hijri h2 {
     font-size: 24px;
     font-weight: normal;
-    margin-bottom: 8px;
+    color: var(--green-dark);
 }
 
-.welcome p:last-child {
-    color: #777;
+.hijri p:last-child {
+    color: #6b6b6b;
     font-size: 14px;
 }
 

@@ -36,11 +36,17 @@
 
     <main aria-label="Contenido principal">
         <div id="view-home">
-            <section class="welcome">
+            <section class="hijri">
+                <p lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                <p id="hijriArabic" lang="ar" dir="rtl"></p>
+                <h2 id="hijriDate"></h2>
+                <p id="gregorianDate"></p>
+            </section>
+            <!-- <section class="welcome">
                 <p lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
                 <h2>Bienvenido</h2>
                 <p>Tu espacio personal de tareas</p>
-            </section>
+            </section> -->
 
             <section class="prayer-times-section" id="prayerTimesSection">
                 <h2>Horarios de oración</h2>
@@ -134,6 +140,16 @@
                     <div>
                         <strong>Horarios de oración</strong>
                         <p id="maghribModeLabel">Modo actual: …</p>
+                        <label class="setting-row">
+                            <span>Ajuste de la fecha islámica</span>
+                            <select id="hijriOffsetSelect">
+                                <option value="-2">−2 días</option>
+                                <option value="-1">−1 día</option>
+                                <option value="0">Sin ajuste</option>
+                                <option value="1">+1 día</option>
+                                <option value="2">+2 días</option>
+                            </select>
+                        </label>
                     </div>
 
                     <label class="setting-row">
@@ -240,6 +256,7 @@
     <script src="PrayTimes.js"></script>
     <script src="data.js"></script>
     <script src="app.js"></script>
+    <script src="hijri.js"></script>
     <script>
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
