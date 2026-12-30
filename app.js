@@ -563,24 +563,24 @@ function renderPrayerTimes() {
 
     if (!times) {
         document.getElementById("prayerNow").innerHTML =
-            '<span class="prayer-now-label">${state.current === "sunrise"? "Ahora no hay oración obligatoria": `Ahora toca <strong>${currentLabel}</strong>`}</span>';
+            '<span class="prayer-now-label">No se pudieron calcular los horarios.</span>';
         document.getElementById("prayerList").innerHTML = "";
         document.getElementById("prayerLocation").textContent = "";
         return;
     }
 
-    const isCurrent = key === state.current && key !== "sunrise";
     const state = getCurrentPrayer(times);
     const currentLabel = PRAYER_LABELS.find(l => l.key === state.current)?.es || "";
     const nextLabel = PRAYER_LABELS.find(l => l.key === state.next)?.es || "";
 
-    const MIN_MS = 60_000;
-    const showCountdown = state.msRemaining < 60 * MIN_MS;
-    const isSoon = state.msRemaining < 15 * MIN_MS;
+    const showCountdown = state.msRemaining < 60 * 60_000;
+    const isSoon = state.msRemaining < 15 * 60_000;
 
     document.getElementById("prayerNow").innerHTML = `
         <span class="prayer-now-label">
-            Ahora toca <strong>${currentLabel}</strong>
+            ${state.current === "sunrise"
+                ? "Ahora no hay oración obligatoria"
+                : `Ahora toca <strong>${currentLabel}</strong>`}
         </span>
         <span class="prayer-now-next">
             Próxima: ${nextLabel} a las ${formatTime(state.nextAt)}
@@ -595,7 +595,7 @@ function renderPrayerTimes() {
     document.getElementById("prayerList").innerHTML = PRAYER_LABELS.map(({ key, ar, es }) => {
         const t = times[key];
         if (!t) return "";
-        const isCurrent = key === state.current;
+        const isCurrent = key === state.current && key !== "sunrise";
         return `
             <li class="prayer-item${isCurrent ? " current" : ""}">
                 <span class="prayer-name">
@@ -607,7 +607,6 @@ function renderPrayerTimes() {
         `;
     }).join("");
 
-    // Ubicación + aviso según origen
     const loc = document.getElementById("prayerLocation");
     if (appData.locationSource === "default") {
         loc.textContent = "⚠ Horarios aproximados para San Sebastián. Configura tu ubicación en Ajustes.";
