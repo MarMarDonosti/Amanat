@@ -1,5 +1,5 @@
 // Amanat · Service Worker
-const CACHE_NAME = "amanat-v3";
+const CACHE_NAME = "amanat-v4";
 const ASSETS = [
   "/",
   "/index.html",

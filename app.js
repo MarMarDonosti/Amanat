@@ -97,25 +97,21 @@ function getMaghribToday() {
     return d;
 }
 
-// Comprueba si hemos entrado en un nuevo día islámico.
-// Si sí, reinicia Awrad y actualiza el stamp.
 function checkIslamicDay() {
     const maghrib = getMaghribToday();
     if (!maghrib) return;
 
-    const now = new Date();
-    if (now < maghrib) return; // aún no ha llegado el maghrib de hoy
+    const day = new Date(maghrib);
+    if (new Date() < maghrib) day.setDate(day.getDate() - 1);
 
-    const stampHoy = maghrib.toDateString(); // "Mon Nov 24 2026"
-    if (appData.awrad.lastMaghribStamp === stampHoy) return; // ya procesado
+    const last = appData.awrad.lastMaghribStamp;
+    if (last && day <= new Date(last)) return;
 
-    appData.awrad.lastMaghribStamp = stampHoy;
-    appData.awrad.dayStamp = stampHoy;
+    appData.awrad.lastMaghribStamp = appData.awrad.dayStamp = day.toDateString();
     appData.awrad.obligatory = {};
     appData.awrad.optional = {};
     saveData();
     renderAwrad();
-    console.log("Nuevo día islámico (maghrib). Awrad reiniciado.");
 }
 
 // Reinicio manual con mensaje explicativo
@@ -238,14 +234,26 @@ function resetCounter() {
 // ===================================
 // NAVEGACIÓN
 // ===================================
-function showView(name) {
-    const views = ["home", "asma", "awrad", "months", "personal"];
-    views.forEach(v => {
+function renderView(name) {
+    ["home", "asma", "awrad", "months", "personal"].forEach(v => {
         const el = document.getElementById("view-" + v);
         if (el) el.hidden = (v !== name);
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
+function showView(name) {
+    if (name !== "home") {
+        history.pushState({ view: name }, "");
+    } else if (history.state?.view) {
+        history.back(); // popstate mostrará el inicio
+        return;
+    }
+    renderView(name);
+}
+
+history.replaceState(null, "");
+window.addEventListener("popstate", e => renderView(e.state?.view || "home"));
 
 // ===================================
 // ASMA UL-HUSNA
@@ -495,6 +503,7 @@ function getCurrentPrayer(times) {
 
     const order = [
         { key: "fajr", at: times.fajr },
+        { key: "sunrise", at: times.sunrise },
         { key: "dhuhr", at: times.dhuhr },
         { key: "asr", at: times.asr },
         { key: "maghrib", at: times.maghrib },
@@ -554,12 +563,13 @@ function renderPrayerTimes() {
 
     if (!times) {
         document.getElementById("prayerNow").innerHTML =
-            '<span class="prayer-now-label">No se pudieron calcular los horarios.</span>';
+            '<span class="prayer-now-label">${state.current === "sunrise"? "Ahora no hay oración obligatoria": `Ahora toca <strong>${currentLabel}</strong>`}</span>';
         document.getElementById("prayerList").innerHTML = "";
         document.getElementById("prayerLocation").textContent = "";
         return;
     }
 
+    const isCurrent = key === state.current && key !== "sunrise";
     const state = getCurrentPrayer(times);
     const currentLabel = PRAYER_LABELS.find(l => l.key === state.current)?.es || "";
     const nextLabel = PRAYER_LABELS.find(l => l.key === state.next)?.es || "";
@@ -861,5 +871,12 @@ setInterval(() => {
     checkIslamicDay();
     renderPrayerTimes();
 }, 60_000);
+
+document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+        checkIslamicDay();
+        renderPrayerTimes();
+    }
+});
 
 console.log("Amanat iniciado correctamente.");

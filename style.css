@@ -28,7 +28,7 @@ body {
     background: var(--green-dark);
     color: var(--cream);
     text-align: center;
-    padding: 35px 20px;
+    padding: calc(35px + env(safe-area-inset-top, 0px)) 20px 35px;
     border-bottom: 3px solid var(--gold);
 }
 
@@ -711,3 +711,20 @@ body {
     .quick-actions { grid-template-columns: repeat(2, 1fr); }
     .asma-catalog { grid-template-columns: 1fr; }
 }
+
+/* Zona segura del iPhone (barra de estado y barra inferior) */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--green-dark);
+    z-index: 10;
+}
+
+footer {
+    padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+}
+ 
